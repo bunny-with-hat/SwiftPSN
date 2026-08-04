@@ -20,7 +20,7 @@ struct SetOfTrackers {
 }
 
 // Generate Multiple Frames if Necessary
-public func generateDataPackets(timestamp: UInt64, trackers: [PsnTrackerData]) -> [PsnDataPacket] {
+public func generateDataPackets(timestamp: UInt64, trackers: [PsnTrackerData], frameId: UInt8) -> [PsnDataPacket] {
   var retArr: [PsnDataPacket] = []
   
   var remainingTrackers: [PsnTrackerData] = trackers
@@ -35,12 +35,11 @@ public func generateDataPackets(timestamp: UInt64, trackers: [PsnTrackerData]) -
   }
   
   let totalFrameCount: UInt8 = UInt8(trackerArray.count)
-  var frameId: UInt8 = 1
+//  var frameId: UInt8 = 1
   
   for trackers in trackerArray {
     let packetInfo = PsnInfo(timestamp: timestamp, frame_id: frameId, frame_packet_count: totalFrameCount)
     retArr.append(PsnDataPacket(info: packetInfo, trackers: trackers))
-    frameId += 1
   }
   
   return retArr
@@ -72,8 +71,8 @@ public class PsnDataPacket: PSNElement {
   public var trackers: [PsnTrackerData]
   
   // INITIALISE FOR SENDING
-  public init(initialTime: Date, trackers: [PsnTrackerData]) {
-    self.info = PsnInfo(timestamp: getTimestamp(initial: initialTime, current: Date()), frame_id: UInt8(1), frame_packet_count: UInt8(1))
+  public init(initialTime: Date, trackers: [PsnTrackerData], frameId: UInt8) {
+    self.info = PsnInfo(timestamp: getTimestamp(initial: initialTime, current: Date()), frame_id: frameId, frame_packet_count: UInt8(1))
     self.trackers = trackers
   }
   

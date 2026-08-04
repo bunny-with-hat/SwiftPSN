@@ -13,10 +13,11 @@ public class PsnInfoPacket: PSNElement {
   public var name: String
   public var trackers: [PsnTrackerInfo]
   
+  // TODO: MY FRAME ID!!!!!
   
   // INITIALISE FOR SENDING
-  public init(initialTime: Date, name: String, trackers: [PsnTrackerInfo]) {
-    self.info = PsnInfo(timestamp: getTimestamp(initial: initialTime, current: Date()), frame_id: UInt8(1), frame_packet_count: UInt8(1))
+  public init(initialTime: Date, name: String, trackers: [PsnTrackerInfo], frameId: UInt8) {
+    self.info = PsnInfo(timestamp: getTimestamp(initial: initialTime, current: Date()), frame_id: frameId, frame_packet_count: UInt8(1))
     self.name = name
     self.trackers = trackers
   }

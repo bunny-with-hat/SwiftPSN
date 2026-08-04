@@ -15,6 +15,8 @@ public class ExamplePSNSender: ObservableObject {
   var startDate: Date
   var serverName: String
   
+  var currentInfoFrameId: UInt8 = 0
+  var currentDataFrameId: UInt8 = 0
   
   public init(clientIp: String = "127.0.0.1", clientPort: Int = 5004, serverName: String) {
     self.client = PSNSender(address: clientIp, port: clientPort)
@@ -50,7 +52,13 @@ public class ExamplePSNSender: ObservableObject {
   }
   
   @objc func fireInfoTimer() {
-    let newInfoPacket = PsnInfoPacket(initialTime: startDate, name: serverName, trackers: testInfoTrackers)
+    let newInfoPacket = PsnInfoPacket(initialTime: startDate, name: serverName, trackers: testInfoTrackers, frameId: currentInfoFrameId)
+    if currentInfoFrameId < 255 {
+      currentInfoFrameId += 1
+    } else {
+      currentInfoFrameId = 0
+    }
+    
     self.client.send(newInfoPacket)
   }
   
@@ -64,7 +72,14 @@ public class ExamplePSNSender: ObservableObject {
       
       PsnTrackerData(tracker_id: UInt16(3), pos: PsnVector3(x: 0.0 + 3*self.dataCount), speed: PsnVector3(x: 0.3), timestamp: newTimestamp)
     ]
-    let newDataPacket = PsnDataPacket(initialTime: startDate, trackers: testDataTrackers)
+    let newDataPacket = PsnDataPacket(initialTime: startDate, trackers: testDataTrackers, frameId: currentDataFrameId)
+    
+    if currentDataFrameId < 255 {
+      currentDataFrameId += 1
+    } else {
+      currentDataFrameId = 0
+    }
+    
     self.client.send(newDataPacket)
   }
   
