@@ -7,11 +7,11 @@ Contains methods and data types for parsing Data to and from the basic structure
 **NOTE:** the specific method by which you actually receive and transmit these packets over a network is not the primary aim of this tool. 
 
 ### Getting Started
---- 
 Included is a very basic example of a class which uses the [Network](https://developer.apple.com/documentation/network) framework to receive and broadcast UDP messages.
 
 ### Contributing
----
 If someone with a stronger foundation in computer science would like to contribute, drop me an email at [hello@psnwizard.com](mailto:hello@psnwizard.com).
 
+### License
+MIT license - see the [LICENSE.md]() file for details.
 
