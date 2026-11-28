@@ -13,5 +13,4 @@ Included is a very basic example of a class which uses the [Network](https://dev
 If someone with a stronger foundation in computer science would like to contribute, drop me an email at [hello@psnwizard.com](mailto:hello@psnwizard.com).
 
 ### License
-MIT license - see the [LICENSE.md]() file for details.
-
+MIT license - see the LICENSE file for details.
