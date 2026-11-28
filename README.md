@@ -1,5 +1,4 @@
 # SwiftPSN
----
 
 SwiftPSN is a Swift-based tool for working with [PosiStageNet](https://posistage.net) data. It exists because I was too stubborn to learn how to bridge the existing C++ implementation. 
 
