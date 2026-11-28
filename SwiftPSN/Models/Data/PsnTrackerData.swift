@@ -64,7 +64,7 @@ public class PsnTrackerData {
     let statusLenArr = withUnsafeBytes(of: &statusLen, Array.init)
     trackerValues.append(contentsOf: statusLenArr)
     
-    var statusValue = UInt32(self.status).littleEndian
+    var statusValue = self.status.bitPattern.littleEndian
     let statusValueArr = withUnsafeBytes(of: &statusValue, Array.init)
     trackerValues.append(contentsOf: statusValueArr)
     
