@@ -69,7 +69,7 @@ func parseInfoTrackerList(_ buffer: Data) -> [PsnTrackerInfo] {
     let (chunk_id, name_buffer, _) = parseChunk(chunk_buffer)
     
     if chunk_id == 0x0000 {
-      let trackerName: String = String(data: name_buffer, encoding: .utf8)!
+      let trackerName: String = String(decoding: name_buffer, as: UTF8.self)
       let newTrackerInfo = PsnTrackerInfo(tracker_id: tracker_id, tracker_name: trackerName)
       newTrackers.append(newTrackerInfo)
     }
