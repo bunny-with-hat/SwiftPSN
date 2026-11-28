@@ -27,15 +27,12 @@ public func generateDataPackets(timestamp: UInt64, trackers: [PsnTrackerData], f
   var trackerArray: [[PsnTrackerData]] = []
   
   while !remainingTrackers.isEmpty {
-    
     let (newSet, trackerCount) = createTrackerArray(remainingTrackers)
     trackerArray.append(newSet.trackers)
     remainingTrackers = Array(remainingTrackers.dropFirst(trackerCount))
-    
   }
   
   let totalFrameCount: UInt8 = UInt8(trackerArray.count)
-//  var frameId: UInt8 = 1
   
   for trackers in trackerArray {
     let packetInfo = PsnInfo(timestamp: timestamp, frame_id: frameId, frame_packet_count: totalFrameCount)
