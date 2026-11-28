@@ -60,7 +60,7 @@ func parseInfoTrackerList(_ buffer: Data) -> [PsnTrackerInfo] {
   
   var newTrackers: [PsnTrackerInfo] = []
   
-  var remainingData: Data? = buffer
+  var remainingData: Data? = buffer.isEmpty ? nil : buffer
   
   while remainingData != nil {
     

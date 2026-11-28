@@ -45,7 +45,7 @@ func parseDataTrackerList(_ buffer: Data) -> [PsnTrackerData] {
   
   var newTrackers: [PsnTrackerData] = []
   
-  var remainingData: Data? = buffer
+  var remainingData: Data? = buffer.isEmpty ? nil : buffer
   
   while remainingData != nil {
     let (tracker_id, chunk_buffer, remaining) = parseChunk(remainingData!)
