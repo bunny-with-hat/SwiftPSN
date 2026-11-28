@@ -25,7 +25,7 @@ func parseChunk(_ buffer: Data) -> (chunkId: UInt16, chunk_buffer: Data, rest: D
     let chunk_buffer: Data = buffer.subdata(in: 4..<(4+Int(dataLength)))
     var rest: Data?
     
-    if dataLength + 8 < buffer.count {
+    if dataLength + 4 < buffer.count {
       rest = buffer[(4+Int(dataLength))...]
       rest = buffer.subdata(in: (4+Int(dataLength))..<buffer.count)
     }
