@@ -45,7 +45,7 @@ func parseDataTrackerList(_ buffer: Data) -> [PsnTrackerData] {
   
   var newTrackers: [PsnTrackerData] = []
   
-  var remainingData: Data? = buffer
+  var remainingData: Data? = buffer.isEmpty ? nil : buffer
   
   while remainingData != nil {
     let (tracker_id, chunk_buffer, remaining) = parseChunk(remainingData!)
@@ -72,7 +72,7 @@ func parseDataTrackerList(_ buffer: Data) -> [PsnTrackerData] {
         } else if chunk_id == 0x0003 {
           // Status
           if data_buffer.count > 3 {
-            let statusData = buffer[0...3]
+            let statusData = data_buffer[0...3]
             newTracker.status = float32Value(statusData)
           }
         } else if chunk_id == 0x0004 {
@@ -84,7 +84,7 @@ func parseDataTrackerList(_ buffer: Data) -> [PsnTrackerData] {
         } else if chunk_id == 0x0006 {
           // timestamp
           if data_buffer.count > 7 {
-            let timestampData = buffer[0...7]
+            let timestampData = data_buffer[0...7]
             newTracker.timestamp = uint64Value(data: timestampData)
           }
         }

@@ -21,7 +21,7 @@ public func getTimestamp(initial: Date, current: Date) -> UInt64 {
   
   let elapsedComponents = Calendar.current.dateComponents([.second, .nanosecond], from: initial, to: current)
   let secondToMicro = elapsedComponents.second! * 1000000
-  let nanoToMicro = lrint(Double(elapsedComponents.nanosecond!)/1000)
+  let nanoToMicro = Int(lrint(Double(elapsedComponents.nanosecond!)/1000))
   
   let elapsedMicroseconds = secondToMicro + nanoToMicro
   

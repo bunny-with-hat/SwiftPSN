@@ -16,6 +16,8 @@ public class PsnInfo {
   
   public init(timestamp: UInt64, version_high: UInt8 = 2, version_low: UInt8 = 3, frame_id: UInt8, frame_packet_count: UInt8) {
     self.timestamp = timestamp
+    self.version_high = version_high
+    self.version_low = version_low
     self.frame_id = frame_id
     self.frame_packet_count = frame_packet_count
   }

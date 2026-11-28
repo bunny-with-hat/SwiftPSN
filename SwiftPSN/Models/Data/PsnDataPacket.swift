@@ -46,7 +46,7 @@ public func generateDataPackets(timestamp: UInt64, trackers: [PsnTrackerData], f
 func createTrackerArray(_ remainingTrackers: [PsnTrackerData]) -> (SetOfTrackers, Int) {
   
   var newSet: SetOfTrackers = SetOfTrackers(trackers: [])
-  var trackerCount = 1
+  var trackerCount = 0
   while newSet.totalDataSize < 1450 {
     for someTracker in remainingTrackers {
       if someTracker.chunkBytes.count + newSet.totalDataSize <= 1450 {
