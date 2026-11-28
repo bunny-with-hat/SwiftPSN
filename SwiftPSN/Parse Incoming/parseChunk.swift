@@ -17,6 +17,11 @@ func parseChunk(_ buffer: Data) -> (chunkId: UInt16, chunk_buffer: Data, rest: D
     let dataField = buffer.subdata(in: Range(2...3))
     let dataLength: UInt16 = uint16Value(data: dataField) & 0x7FFF
     
+    if dataLength + 4 > buffer.count {
+      print("chunk length exceeds available data")
+      return (0, Data(), nil)
+    }
+
     let chunk_buffer: Data = buffer.subdata(in: 4..<(4+Int(dataLength)))
     var rest: Data?
     
